@@ -1,0 +1,2 @@
+../Startup/boot.c:6:13:fault	4	static
+../Startup/boot.c:12:6:Reset_Handler	16	static

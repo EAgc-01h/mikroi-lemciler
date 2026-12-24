@@ -1,0 +1,172 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 ./Core/Src/main.o
+ .data          0x00000000        0x0 ./Core/Src/main.o
+ .bss           0x00000000        0x0 ./Core/Src/main.o
+ .text          0x00000000        0x0 ./Startup/boot.o
+ .data          0x00000000        0x0 ./Startup/boot.o
+ .bss           0x00000000        0x0 ./Startup/boot.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00080000         xr
+RAM              0x20000000         0x00020000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD ./Core/Src/main.o
+LOAD ./Startup/boot.o
+START GROUP
+LOAD C:/ST/STM32CubeIDE_2.3.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a
+LOAD C:/ST/STM32CubeIDE_2.3.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libm.a
+END GROUP
+START GROUP
+LOAD C:/ST/STM32CubeIDE_2.3.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp\libgcc.a
+LOAD C:/ST/STM32CubeIDE_2.3.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a
+END GROUP
+START GROUP
+LOAD C:/ST/STM32CubeIDE_2.3.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp\libgcc.a
+LOAD C:/ST/STM32CubeIDE_2.3.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a
+LOAD C:/ST/STM32CubeIDE_2.3.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a
+END GROUP
+START GROUP
+LOAD C:/ST/STM32CubeIDE_2.3.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m/nofp\libgcc.a
+LOAD C:/ST/STM32CubeIDE_2.3.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a
+LOAD C:/ST/STM32CubeIDE_2.3.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a
+END GROUP
+                0x20020000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x08000000      0x200
+ *(.isr_vector)
+ .isr_vector    0x08000000      0x200 ./Startup/boot.o
+                0x08000000                vectors
+
+.text           0x08000200      0x50c
+ *(.text*)
+ .text.valve    0x08000200       0x3c ./Core/Src/main.o
+ .text.Error_Handler
+                0x0800023c       0x10 ./Core/Src/main.o
+                0x0800023c                Error_Handler
+ .text.init_board
+                0x0800024c      0x1c0 ./Core/Src/main.o
+ .text.read_sample
+                0x0800040c       0x58 ./Core/Src/main.o
+ .text.four_digits
+                0x08000464       0x5c ./Core/Src/main.o
+ .text.receive  0x080004c0      0x10c ./Core/Src/main.o
+ .text.main     0x080005cc       0xd4 ./Core/Src/main.o
+                0x080005cc                main
+ .text.fault    0x080006a0        0x8 ./Startup/boot.o
+ .text.Reset_Handler
+                0x080006a8       0x64 ./Startup/boot.o
+                0x080006a8                Reset_Handler
+ *(.rodata*)
+ *(.init)
+ *(.fini)
+                0x0800070c                        . = ALIGN (0x4)
+                0x0800070c                        _etext = .
+
+.glue_7         0x0800070c        0x0
+ .glue_7        0x0800070c        0x0 linker stubs
+
+.glue_7t        0x0800070c        0x0
+ .glue_7t       0x0800070c        0x0 linker stubs
+
+.vfp11_veneer   0x0800070c        0x0
+ .vfp11_veneer  0x0800070c        0x0 linker stubs
+
+.v4_bx          0x0800070c        0x0
+ .v4_bx         0x0800070c        0x0 linker stubs
+
+.iplt           0x0800070c        0x0
+ .iplt          0x0800070c        0x0 ./Core/Src/main.o
+
+.rel.dyn        0x0800070c        0x0
+ .rel.iplt      0x0800070c        0x0 ./Core/Src/main.o
+
+.ARM.extab
+ *(.ARM.extab*)
+
+.ARM.exidx      0x0800070c        0x0
+                0x0800070c                        __exidx_start = .
+ *(.ARM.exidx*)
+                0x0800070c                        __exidx_end = .
+
+.data           0x20000000       0x10 load address 0x0800070c
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+ .data.tx.0     0x20000000        0xd ./Core/Src/main.o
+                0x20000010                        . = ALIGN (0x4)
+ *fill*         0x2000000d        0x3 
+                0x20000010                        _edata = .
+                0x0800070c                        _sidata = LOADADDR (.data)
+
+.igot.plt       0x20000010        0x0 load address 0x0800071c
+ .igot.plt      0x20000010        0x0 ./Core/Src/main.o
+
+.bss            0x20000010        0xc load address 0x0800071c
+                0x20000010                        . = ALIGN (0x4)
+                0x20000010                        _sbss = .
+ *(.bss*)
+ .bss.pos.3     0x20000010        0x4 ./Core/Src/main.o
+ .bss.value.2   0x20000014        0x4 ./Core/Src/main.o
+ .bss.alarm.1   0x20000018        0x4 ./Core/Src/main.o
+ *(COMMON)
+                0x2000001c                        . = ALIGN (0x4)
+                0x2000001c                        _ebss = .
+                0x20000020                        . = ALIGN (0x8)
+                0x20000020                        end = .
+                0x20000020                        _end = .
+                0x00000001                        ASSERT (((_end + 0x800) <= _estack), RAM overflow)
+OUTPUT(TankF411.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000      0x444
+ .debug_info    0x00000000      0x2da ./Core/Src/main.o
+ .debug_info    0x000002da      0x16a ./Startup/boot.o
+
+.debug_abbrev   0x00000000      0x248
+ .debug_abbrev  0x00000000      0x164 ./Core/Src/main.o
+ .debug_abbrev  0x00000164       0xe4 ./Startup/boot.o
+
+.debug_aranges  0x00000000       0x78
+ .debug_aranges
+                0x00000000       0x50 ./Core/Src/main.o
+ .debug_aranges
+                0x00000050       0x28 ./Startup/boot.o
+
+.debug_rnglists
+                0x00000000       0x53
+ .debug_rnglists
+                0x00000000       0x3a ./Core/Src/main.o
+ .debug_rnglists
+                0x0000003a       0x19 ./Startup/boot.o
+
+.debug_line     0x00000000      0x839
+ .debug_line    0x00000000      0x5b3 ./Core/Src/main.o
+ .debug_line    0x000005b3      0x286 ./Startup/boot.o
+
+.debug_str      0x00000000      0x29b
+ .debug_str     0x00000000      0x29b ./Core/Src/main.o
+                                0x297 (size before relaxing)
+ .debug_str     0x0000029b      0x212 ./Startup/boot.o
+
+.comment        0x00000000       0x43
+ .comment       0x00000000       0x43 ./Core/Src/main.o
+                                 0x44 (size before relaxing)
+ .comment       0x00000043       0x44 ./Startup/boot.o
+
+.ARM.attributes
+                0x00000000       0x2e
+ .ARM.attributes
+                0x00000000       0x2e ./Core/Src/main.o
+ .ARM.attributes
+                0x0000002e       0x2e ./Startup/boot.o
+
+.debug_frame    0x00000000      0x144
+ .debug_frame   0x00000000       0xf8 ./Core/Src/main.o
+ .debug_frame   0x000000f8       0x4c ./Startup/boot.o

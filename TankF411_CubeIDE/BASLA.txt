@@ -1,0 +1,74 @@
+TANK KONTROLÜ  |  NUCLEO-F411RE  |  LabVIEW Tank.vi
+
+Aşağıdaki üç yoldan yalnızca birini seç. Kartın üzerindeki eski programı
+korumak istiyorsan yedek almadan yükleme yapma. Bu paket karta kendiliğinden
+hiçbir şey yüklemez.
+
+1. HAZIR KART YAZILIMIYLA ÇALIŞTIRMA
+   Bilgisayarında GCC veya make açılmadığında bu yolu kullanabilirsin.
+   • ZIP'i tamamen çıkar. İlk denemede servo ve adaptör ayrı kalsın.
+   • Kartı ST-LINK USB girişinden bilgisayara bağla.
+   • Dosya Gezgini'nde NOD_F411RE etiketli sürücüyü kontrol et. Sürücü
+     harfi değişebilir. Yalnızca TankF411/Firmware/TankF411.bin dosyasını
+     kartın bu sürücüsüne kopyala. Bu işlem önceki programın üzerine yazar.
+   • Kopyalama ve kartın yeniden tanınması bitene kadar USB'yi çıkarma.
+     FAIL.TXT oluşursa dur ve içeriğini kontrol et. Dosyanın sürücüde
+     kalması gerekmez. Başarılı yüklemeden sonra gerekirse RESET'e bas.
+   • Aşağıdaki LabVIEW kontrolünü uygula.
+
+2. HAZIR STM32CubeIDE PROJESİNİ AÇMA
+   • CubeIDE'de File > Import > General > Existing Projects into Workspace
+     seç. Select root directory ile .project ve .cproject dosyalarının
+     olduğu TankF411 klasörünü göster. TankF411'i seç ve Finish'e bas.
+   • Core/Src/main.c hazır. Yeni kod yapıştırman gerekmiyor. Project >
+     Build Project ile derle. Derleme başarılıysa Debug/TankF411.elf
+     ve Debug/TankF411.bin oluşur. Değişiklik yaptıysan güncel Debug
+     çıktısını kullan. Firmware klasöründeki hazır dosya kendini yenilemez.
+   • Projede HAL gerekmiyor. Startup/boot.c ve STM32F411RETX_FLASH.ld
+     bu bağımsız derlemeye ait. Aynı adlı başka bir projeyi aynı çalışma
+     alanına ikinci kez aktarma.
+
+3. STM32CubeMX İLE .ioc KULLANMA
+   • Bu yolu seçtiysen yukarıdaki hazır projeyi ayrıca içe aktarma.
+     CubeMX/TankF411/TankF411.ioc dosyasını ayrı STM32CubeMX uygulamasında
+     aç. CubeIDE 2.x'te CubeMX ayrı çalışır. Gerekirse STM32CubeF4 paketini
+     CubeMX içinden seç. Projeyi boş bir klasöre üret.
+   • Project Manager > Toolchain / IDE = STM32CubeIDE. Generate Code.
+   • Üretilen Core/Src/main.c dosyasının TÜMÜNÜ paketteki
+     TankF411/Core/Src/main.c ile değiştir. Diğer dosyaları kopyalama.
+     CubeMX'in ürettiği startup ve linker dosyaları kalacak.
+   • CubeIDE'ye bu üretilen projeyi aktar ve derle. Tek başına main.c
+     sekmesi açmak proje oluşturmaz.
+   • main.c, saatleri ve donanımı doğrudan yazmaçlarla ayarlar. CubeMX'te
+     tekrar Generate Code yaparsan main.c üzerine yazılabilir. Önce yedekle.
+     .ioc üzerinde değiştirdiğin ayarları C koduna da ayrıca uygula.
+
+BAĞLANTI VE LABVIEW KONTROLÜ
+   3V3 → e1    GND → e3    A0 → e2    A1 → e5
+   Köprüler c1–c4 ve d3–d6. Pot orta uçları a2 ve a5.
+   D10 / PB6 yalnız servo sinyali. MG90S beslemesini Nucleo'dan alma.
+   Mevcut Tank.vi ve TankF411.dll aynı klasörde kalsın. Önce kartı bağla,
+   sonra Tank.vi'yi aç. Ctrl+R ile başlat. STLink Virtual COM Port'u
+   (son kontrolde COM7) seç ve Bağlan'a bas. Önce P1'i sonra P2'yi çevir.
+   Giriş ve çıkış talepleri birbirinden bağımsız değişmeli. LabVIEW tek
+   başına portu kullanmalı. 750 ms geçerli komut gelmezse yeşil LD2 yanar
+   ve vana komutu kapalıya döner. LD2 alarmda da yanar.
+
+TEKNİK BİLGİ
+   STM32F411RET6, HSI 16 MHz. ADC1 IN0/IN1, 12 bit, 84 çevrim.
+   USART2 PA2/PA3, 115200 8N1. Her 50 ms P,xxxx,yyyy ve LF.
+   LabVIEW yanıtı Vpppa ve LF. ppp = 000..100, a = 0/1.
+   TIM2 milisaniye sayacı. TIM4 CH1 PWM 50 Hz, 1100..1900 µs.
+   Servo açısı ölçülmez. Panelde gösterilen değer vana komutudur.
+
+DOĞRULAMA
+   CubeIDE 2.3 içe aktarma ve derleme kurallarını oluşturma kontrol edildi.
+   Bu bilgisayarda make ve GCC başlatılırken Windows 0x26F hatası verdi.
+   Firmware dosyaları Clang/LLD ile Cortex-M4 için derlendi. Emülatörde
+   ADC, seri paketler, PWM yazmacı, zaman aşımı ve sayaç taşması denendi.
+   Fiziksel kart testi ve .ioc dosyasını CubeMX ile açma testi yapılmadı.
+   Bağımsız projenin derlenmesi .ioc dosyasına bağlı değildir.
+
+Kaynaklar
+   ST UM1724, Tablo 16    https://www.st.com/resource/en/user_manual/um1724-.pdf
+   ST RM0383    https://www.st.com/resource/en/reference_manual/rm0383-stm32f411xce-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
